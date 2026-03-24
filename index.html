@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dieter Koemle — Research Profile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5f0e8;
+    --parchment: #ede5d4;
+    --ink: #1a1814;
+    --ink-mid: #3d3830;
+    --ink-faint: #8c8070;
+    --ink-ghost: #bfb8ac;
+    --teal: #2d6e6e;
+    --teal-light: #4a9090;
+    --rust: #8b4513;
+    --gold: #9a7c3a;
+    --border: #d4c9b4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.7;
+  }
+
+  /* Grain texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.6;
+  }
+
+  /* ── NAVIGATION ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(245, 240, 232, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 56px;
+  }
+
+  .nav-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--teal);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--teal); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    padding-top: 56px;
+  }
+
+  .hero-left {
+    padding: 8rem 4rem 6rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid var(--border);
+    position: relative;
+  }
+
+  .hero-left::after {
+    content: '';
+    position: absolute;
+    bottom: 0; right: -1px;
+    width: 1px;
+    height: 40%;
+    background: linear-gradient(to bottom, var(--teal), transparent);
+  }
+
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .eyebrow::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 1px;
+    background: var(--teal);
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 4.5vw, 4.5rem);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--teal);
+  }
+
+  .title-line {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--ink-faint);
+    letter-spacing: 0.08em;
+    margin-top: 1.2rem;
+    margin-bottom: 2rem;
+    padding-left: 2px;
+  }
+
+  .bio-text {
+    font-size: 1rem;
+    color: var(--ink-mid);
+    max-width: 420px;
+    line-height: 1.75;
+    font-weight: 300;
+  }
+
+  .hero-links {
+    margin-top: 2.5rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 0.65rem 1.4rem;
+    text-decoration: none;
+    border: 1px solid;
+    transition: all 0.25s;
+  }
+
+  .btn-primary {
+    background: var(--teal);
+    color: var(--cream);
+    border-color: var(--teal);
+  }
+
+  .btn-primary:hover {
+    background: transparent;
+    color: var(--teal);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink-faint);
+    border-color: var(--border);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--teal);
+    color: var(--teal);
+  }
+
+  .hero-right {
+    padding: 8rem 4rem 6rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2.5rem;
+  }
+
+  /* ── METRICS ── */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .metric-cell {
+    background: var(--cream);
+    padding: 1.5rem 1.8rem;
+  }
+
+  .metric-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: var(--teal);
+    line-height: 1;
+    display: block;
+  }
+
+  .metric-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-ghost);
+    margin-top: 0.3rem;
+    display: block;
+  }
+
+  /* ── INTERESTS CLOUD ── */
+  .interests-block {}
+
+  .block-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.9rem;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.04em;
+    padding: 0.3rem 0.75rem;
+    border: 1px solid var(--border);
+    color: var(--ink-mid);
+    transition: all 0.2s;
+    cursor: default;
+  }
+
+  .tag:hover {
+    border-color: var(--teal);
+    color: var(--teal);
+    background: rgba(45, 110, 110, 0.05);
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 5rem 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .section-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 4rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    color: var(--ink-ghost);
+    flex-shrink: 0;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 400;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  /* ── PUBLICATIONS ── */
+  .pub-grid {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pub-item {
+    display: grid;
+    grid-template-columns: 60px 1fr auto;
+    gap: 0 2rem;
+    padding: 1.8rem 0;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+    transition: background 0.2s;
+  }
+
+  .pub-item:last-child { border-bottom: none; }
+
+  .pub-item:hover {
+    background: rgba(45, 110, 110, 0.025);
+    margin: 0 -1.5rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .pub-year {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--ink-ghost);
+    padding-top: 0.3rem;
+    letter-spacing: 0.05em;
+  }
+
+  .pub-content {}
+
+  .pub-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--ink);
+    line-height: 1.4;
+    margin-bottom: 0.35rem;
+    font-weight: 400;
+  }
+
+  .pub-authors {
+    font-size: 0.85rem;
+    color: var(--ink-faint);
+    font-style: italic;
+    margin-bottom: 0.25rem;
+  }
+
+  .pub-venue {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--teal-light);
+    letter-spacing: 0.03em;
+  }
+
+  .pub-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.58rem;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--teal);
+    color: var(--teal);
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    align-self: center;
+    text-transform: uppercase;
+  }
+
+  /* ── RESEARCH AREAS ── */
+  .area-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .area-card {
+    background: var(--cream);
+    padding: 2rem;
+    transition: background 0.2s;
+  }
+
+  .area-card:hover { background: var(--parchment); }
+
+  .area-icon {
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .area-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 0.6rem;
+  }
+
+  .area-desc {
+    font-size: 0.88rem;
+    color: var(--ink-faint);
+    line-height: 1.65;
+  }
+
+  /* ── AFFILIATIONS ── */
+  .affil-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .affil-item {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 2rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--border);
+    align-items: center;
+  }
+
+  .affil-item:last-child { border-bottom: none; }
+
+  .affil-year {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--ink-ghost);
+    letter-spacing: 0.08em;
+  }
+
+  .affil-name {
+    font-size: 0.96rem;
+    color: var(--ink);
+  }
+
+  .affil-role {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--teal-light);
+    letter-spacing: 0.05em;
+    margin-top: 0.2rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .footer-note {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--ink-ghost);
+    letter-spacing: 0.1em;
+  }
+
+  .footer-gs {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--teal);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+
+  .footer-gs:hover { opacity: 1; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-left > * {
+    animation: fadeSlide 0.6s ease both;
+  }
+
+  .hero-left .eyebrow { animation-delay: 0.05s; }
+  .hero-left h1 { animation-delay: 0.15s; }
+  .hero-left .title-line { animation-delay: 0.22s; }
+  .hero-left .bio-text { animation-delay: 0.3s; }
+  .hero-left .hero-links { animation-delay: 0.38s; }
+
+  .hero-right { animation: fadeSlide 0.7s 0.25s ease both; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { border-right: none; border-bottom: 1px solid var(--border); padding: 6rem 2rem 3rem; }
+    .hero-right { padding: 3rem 2rem; }
+    .area-grid { grid-template-columns: 1fr; }
+    .section-inner { padding: 0 2rem; }
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    footer { padding: 2rem; flex-direction: column; gap: 1rem; text-align: center; }
+    .pub-item { grid-template-columns: 1fr; }
+    .pub-year { display: none; }
+    .pub-badge { align-self: flex-start; margin-top: 0.5rem; }
+    .affil-item { grid-template-columns: 1fr; gap: 0.3rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-name">Dieter Koemle</span>
+  <ul class="nav-links">
+    <li><a href="#research">Research</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#affiliations">Affiliations</a></li>
+    <li><a href="https://scholar.google.com/citations?user=Vydp9uUAAAAJ&hl=en" target="_blank">Scholar ↗</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="eyebrow">Agricultural · Environmental · Fisheries Economics</div>
+    <h1>Dieter<br><em>Koemle</em></h1>
+    <div class="title-line">Researcher · Federal Institute of Agricultural Economics, Rural and Mountain Research · Vienna, Austria</div>
+    <p class="bio-text">
+      I work at the intersection of environmental and agricultural economics, behavioral decision-making, and fisheries science. My research uses discrete choice experiments, stochastic frontier analysis, revealed preference models, and spatial econometrics to study how people value and interact with natural resources — from recreational and commercial fisheries management in the Baltic Sea and the human dimensions of angling, to EU biodiversity and land policy, wildlife population dynamics, and consumer behavior in food and outdoor recreation contexts.
+    </p>
+    <div class="hero-links">
+      <a href="https://scholar.google.com/citations?user=Vydp9uUAAAAJ&hl=en" class="btn btn-primary" target="_blank">Google Scholar</a>
+      <a href="#publications" class="btn btn-secondary">Publications</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <!-- Metrics -->
+    <div class="metrics-grid">
+      <div class="metric-cell">
+        <span class="metric-num">819</span>
+        <span class="metric-label">Citations (all)</span>
+      </div>
+      <div class="metric-cell">
+        <span class="metric-num">695</span>
+        <span class="metric-label">Citations (since 2021)</span>
+      </div>
+      <div class="metric-cell">
+        <span class="metric-num">18</span>
+        <span class="metric-label">h-index</span>
+      </div>
+      <div class="metric-cell">
+        <span class="metric-num">22</span>
+        <span class="metric-label">i10-index</span>
+      </div>
+      <div class="metric-cell">
+        <span class="metric-num">30+</span>
+        <span class="metric-label">Publications</span>
+      </div>
+      <div class="metric-cell">
+        <span class="metric-num">2015–</span>
+        <span class="metric-label">Active Since</span>
+      </div>
+    </div>
+
+    <!-- Research Interests -->
+    <div class="interests-block">
+      <div class="block-label">Research Interests</div>
+      <div class="tags">
+        <span class="tag">Choice Experiments</span>
+        <span class="tag">Non-market Valuation</span>
+        <span class="tag">Environmental Economics</span>
+        <span class="tag">Random Regret Minimization</span>
+        <span class="tag">Spatial Econometrics</span>
+        <span class="tag">Recreational Fisheries</span>
+        <span class="tag">Commercial Fisheries</span>
+        <span class="tag">Fisheries Management</span>
+        <span class="tag">Stochastic Frontier Analysis</span>
+        <span class="tag">Natura 2000</span>
+        <span class="tag">Wildlife Management</span>
+        <span class="tag">Consumer Behavior</span>
+        <span class="tag">Agricultural Policy</span>
+        <span class="tag">Habitat Fragmentation</span>
+        <span class="tag">Land Use Policy</span>
+        <span class="tag">Efficiency Analysis</span>
+        <span class="tag">Stakeholder Processes</span>
+        <span class="tag">Willingness to Pay</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RESEARCH AREAS -->
+<section id="research">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-num">§ 01</span>
+      <h2>Research Areas</h2>
+    </div>
+    <div class="area-grid">
+      <div class="area-card">
+        <span class="area-icon">🎣</span>
+        <div class="area-title">Fisheries Economics & Management</div>
+        <p class="area-desc">My largest research strand covers the social-ecological dimensions of Baltic coastal fisheries — angler preferences for harvest regulations, commercial fisher efficiency and subsidies, pike stock assessment, niche overlap among user groups, and participatory stakeholder processes to resolve conflicts between anglers and commercial fishers.</p>
+      </div>
+      <div class="area-card">
+        <span class="area-icon">🧠</span>
+        <div class="area-title">Behavioral Choice Modeling</div>
+        <p class="area-desc">Developing and applying hybrid random regret minimization–random utility maximization (RRM-RUM) models to understand how involvement, knowledge, and risk perception shape decision rules — in recreational fisheries management, wine purchase behavior, insect-based food adoption, and farmers' market choices.</p>
+      </div>
+      <div class="area-card">
+        <span class="area-icon">🌿</span>
+        <div class="area-title">Environmental Valuation & Policy</div>
+        <p class="area-desc">Quantifying the economic costs of EU biodiversity policy: Natura 2000 designation reduces agricultural land rents in Germany, while habitat management and agri-environmental payment schemes can partly compensate farmers. Methods include generalized propensity score matching and multinomial logit models.</p>
+      </div>
+      <div class="area-card">
+        <span class="area-icon">🦌</span>
+        <div class="area-title">Wildlife & Infrastructure</div>
+        <p class="area-desc">Using dynamic spatial panel data models on Austrian district-level data (1968–2014) to disentangle habitat loss from fragmentation effects of highway construction on roe deer, red deer, and wild boar — with implications for improving Environmental Impact Assessments.</p>
+      </div>
+      <div class="area-card">
+        <span class="area-icon">📊</span>
+        <div class="area-title">Production Economics & Efficiency</div>
+        <p class="area-desc">Applying stochastic frontier analysis to study how subsidies and temporary laying-up programs affect revenue efficiency in small-scale coastal commercial fisheries, and how quota cuts and predator recolonization (grey seal, cormorant) shape spatial fishing effort.</p>
+      </div>
+      <div class="area-card">
+        <span class="area-icon">🥗</span>
+        <div class="area-title">Food & Consumer Economics</div>
+        <p class="area-desc">Studying consumer preferences and willingness to pay using choice experiments in diverse contexts: farmers' markets and sustainability, insect-based novel foods, mountain bike trail design in Austria, urban heat mitigation, and air pollution impacts on food prices in Beijing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-num">§ 02</span>
+      <h2>Publications</h2>
+    </div>
+
+    <!-- Filter tabs -->
+    <div style="margin-bottom:2rem; display:flex; gap:0.5rem; flex-wrap:wrap;" id="pub-filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="fisheries">Fisheries</button>
+      <button class="filter-btn" data-filter="environment">Environment & Land</button>
+      <button class="filter-btn" data-filter="behavior">Behavioral Economics</button>
+      <button class="filter-btn" data-filter="other">Other</button>
+    </div>
+
+    <style>
+      .filter-btn {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.62rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 0.4rem 1rem;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--ink-faint);
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .filter-btn:hover, .filter-btn.active {
+        border-color: var(--teal);
+        color: var(--teal);
+        background: rgba(45,110,110,0.06);
+      }
+      .pub-item { display: none; }
+      .pub-item.visible { display: grid; }
+    </style>
+
+    <div class="pub-grid" id="pub-list">
+
+      <!-- 2026 -->
+      <div class="pub-item visible" data-cat="behavior">
+        <div class="pub-year">2026</div>
+        <div class="pub-content">
+          <div class="pub-title">Exploring drivers and implications of regret- vs utility-based decision-making in consumer wine choice</div>
+          <div class="pub-authors">Gassler, B., Koemle, D., Smith, D. & Roberts, R.E.</div>
+          <div class="pub-venue">International Journal of Wine Business Research · 38(1), 153–176</div>
+        </div>
+        <div class="pub-badge">2026</div>
+      </div>
+
+      <!-- 2025 -->
+      <div class="pub-item visible" data-cat="fisheries">
+        <div class="pub-year">2025</div>
+        <div class="pub-content">
+          <div class="pub-title">How quota cuts, recreational fishing, and predator conservation can shape coastal commercial fishery efforts</div>
+          <div class="pub-authors">Koemle, D., Pascoe, S., Weltersbach, M.S., Gassler, B. & Arlinghaus, R.</div>
+          <div class="pub-venue">Canadian Journal of Fisheries and Aquatic Sciences · cjfas-2024-0081</div>
+        </div>
+        <div class="pub-badge">2025</div>
+      </div>
+
+      <!-- 2024 -->
+      <div class="pub-item visible" data-cat="behavior">
+        <div class="pub-year">2024</div>
+        <div class="pub-content">
+          <div class="pub-title">How involvement drives decision rules behind stated preferences for recreational-fisheries management</div>
+          <div class="pub-authors">Koemle, D., Gassler, B., Kyle, G., Meyerhoff, J. & Arlinghaus, R.</div>
+          <div class="pub-venue">Journal of Environmental Management · 349, 119604</div>
+        </div>
+        <div class="pub-badge">2024</div>
+      </div>
+
+      <div class="pub-item visible" data-cat="behavior">
+        <div class="pub-year">2024</div>
+        <div class="pub-content">
+          <div class="pub-title">Promoting the consumption of insect-based foods: The role of information, protein-based nutrition claims, and dietary styles</div>
+          <div class="pub-authors">Gassler, B., Koetzsche, M., Koemle, D. & Teuber, R.</div>
+          <div class="pub-venue">Q Open · qoae001</div>
+        </div>
+        <div class="pub-badge">2024</div>
+      </div>
+
+      <!-- 2023 -->
+      <div class="pub-item visible" data-cat="fisheries">
+        <div class="pub-year">2023</div>
+        <div class="pub-content">
+          <div class="pub-title">A synthesis of a coastal northern pike (Esox lucius) fishery and its social-ecological environment in the southern Baltic Sea</div>
+          <div class="pub-authors">Arlinghaus, R., Rittweg, T., Dhellemmes, F., Koemle, D. et al.</div>
+          <div class="pub-venue">Fisheries Research · 263, 106663</div>
+        </div>
+        <div class="pub-badge">2023</div>
+      </div>
+
+      <div class="pub-item visible" data-cat="fisheries">
+        <div class="pub-year">2023</div>
+        <div class="pub-content">
+          <div class="pub-title">Subsidies, temporary laying-up, and efficiency in a coastal commercial fishery</div>
+          <div class="pub-authors">Koemle, D., Nguyen, T.D., Yu, X. & Arlinghaus, R.</div>
+          <div class="pub-venue">Marine Resource Economics · 38(2), 153–179</div>
+        </div>
+        <div class="pub-badge">2023</div>
+      </div>
+
+      <div class="pub-item visible" data-cat="fisheries">
+        <div class="pub-year">2023</div>
+        <div class="pub-content">
+          <div class="pub-title">Can price feedbacks cause human behavior-induced tipping points in exploited fish stocks? An extension of the bioeconomic Gordon-Schaefer model</div>
+          <div class="pub-authors">Dao, T., Quaas, M., Koemle, D., Ehrlich, E. & Arlinghaus, R.</div>
+          <div class="pub-venue">Fisheries Research · 259, 106550</div>
+        </div>
+        <div class="pub-badge">2023</div>
+      </div>
+
+      <div class="pub-item visible" data-cat="fisheries">
+        <div class="pub-year">2023</div>
+        <div class="pub-content">
+          <div class="pub-title">Co-designing management recommendations with stakeholders: A case study about northern pike (Esox lucius) in the southern Baltic Sea</div>
+          <div class="pub-authors">Ehrlich, E., Bath, A.J., Niessner, D., Koemle, D., Cyrus, E.-M. & Arlinghaus, R.</div>
+          <div class="pub-venue">Fisheries Research · 263, 106687</div>
+        </div>
+        <div class="pub-badge">2023</div>
+      </div>
+
+      <div class="pub-item visible" data-cat="fisheries">
+        <div class="pub-year">2023</div>
+        <div class="pub-content">
+          <div class="pub-title">Explaining attitudes to management actions and beliefs about other user groups and conservation with angler characteristics: A case study in a coastal pike fishery in the southern Baltic Sea</div>
+          <div class="pub-authors">Slaton, C., Koemle, D., Birdsong, M. & Arlinghaus, R.</div>
+          <div class="pub-venue">Fisheries Research · 106669</div>
+        </div>
+        <div class="pub-badge">2023</div>
+      </div>
+
+      <div class="pub-item visible" data-cat="fisheries">
+        <div class="pub-year">2023</div>
+        <div class="pub-content">
+          <div class="pub-title">Synthesizing historic and current evidence for anadromy in a northern pike meta-population inhabiting brackish lagoons of the southern Baltic Sea</div>
+          <div class="pub-authors">Roser, P., Dhellemmes, F., Rittweg, T., Möller, S., Koemle, D., Arlinghaus, R. et al.</div>
+          <div class="pub-venue">Fisheries Research · 263, 106670</div>
+        </div>
+        <div class="pub-badge">2023</div>
+      </div>
+
+      <div class="pub-item visible" data-cat="fisheries">
+        <div class="pub-year">2023</div>
+        <div class="pub-content">
+          <div class="pub-title">Boddenhecht – Ökologie, Nutzung und Schutz von Hechten in den Küstengewässern Mecklenburg-Vorpommerns</div>
+          <div class="pub-authors">Arlinghaus, R., Braun, M., Dhellemmes, F., Koemle, D. et al.</div>
+          <div class="pub-venue">Technical Report No. 33 · Leibniz-IGB, Berlin · pp. 1–800</div>
+        </div>
+        <div class="pub-badge">Report</div>
+      </div>
+
+      <div class="pub-item visible" data-cat="fisheries">
+        <div class="pub-year">2023</div>
+        <div class="pub-content">
+          <div class="pub-title">Einstellungen von Anglern und Berufsfischern zu Managementmaßnahmen beim Hecht (Esox lucius) in den Bodden</div>
+          <div class="pub-authors">Arlinghaus, R., Koemle, D., Riepe, C. & Niessner, D.</div>
+          <div class="pub-venue">Zeitschrift für Fischerei · DOI: 10.35006/FISCHZEIT.2023.27</div>
+        </div>
+        <div class="pub-badge">2023</div>
+      </div>
+
+      <!-- 2022 -->
+      <div class="pub-item visible" data-cat="fisheries">
+        <div class="pub-year">2022</div>
+        <div class="pub-content">
+          <div class="pub-title">How catch uncertainty and harvest regulations drive anglers' choice for pike (Esox lucius) fishing in the Baltic Sea</div>
+          <div class="pub-authors">Koemle, D., Meyerhoff, J. & Arlinghaus, R.</div>
+          <div class="pub-venue">Fisheries Research · 256, 106480</div>
+        </div>
+        <div class="pub-badge">2022</div>
+      </div>
+
+      <div class="pub-item visible" data-cat="fisheries">
+        <div class="pub-year">2022</div>
+        <div class="pub-content">
+          <div class="pub-title">Willingness to pay for harvest regulations and catch outcomes in recreational fisheries: A stated preference study of German cod anglers</div>
+          <div class="pub-authors">Bronnmann, J., Koemle, D., Meyerhoff, J., Weltersbach, M.S., Strehlow, H.V. & Arlinghaus, R.</div>
+          <div class="pub-venue">Fisheries Research · 106536</div>
+        </div>
+        <div class="pub-badge">2022</div>
+      </div>
+
+      <div class="pub-item visible" data-cat="fisheries">
+        <div class="pub-year">2022</div>
+        <div class="pub-content">
+          <div class="pub-title">Data-poor stock assessment of fish stocks co-exploited by commercial and recreational fisheries: Applications to pike Esox lucius in the western Baltic Sea</div>
+          <div class="pub-authors">van Gemert, R., Koemle, D., Winkler, H. & Arlinghaus, R.</div>
+          <div class="pub-venue">Fisheries Management and Ecology · 29(1), 16–28</div>
+        </div>
+        <div class="pub-badge">2022</div>
+      </div>
+
+      <div class="pub-item visible" data-cat="other">
+        <div class="pub-year">2022</div>
+        <div class="pub-content">
+          <div class="pub-title">Contingent valuation: How opportunity costs influence the stated willingness to pay</div>
+          <div class="pub-authors">Morawetz, U.B. & Koemle, D.</div>
+          <div class="pub-venue">In: Alpine Landgesellschaften zwischen Urbanisierung und Globalisierung · Springer, pp. 119–134</div>
+        </div>
+        <div class="pub-badge">Book Chapter</div>
+      </div>
+
+      <!-- 2021 -->
+      <div class="pub-item visible" data-cat="fisheries">
+        <div class="pub-year">2021</div>
+        <div class="pub-content">
+          <div class="pub-title">The human dimensions of recreational anglers targeting freshwater species in coastal ecosystems, with implications for management</div>
+          <div class="pub-authors">Koemle, D., Beardmore, B., Dorow, M. & Arlinghaus, R.</div>
+          <div class="pub-venue">North American Journal of Fisheries Management · 41(5), 1572–1590</div>
+        </div>
+        <div class="pub-badge">Open Access</div>
+      </div>
+
+      <div class="pub-item visible" data-cat="fisheries">
+        <div class="pub-year">2021</div>
+        <div class="pub-content">
+          <div class="pub-title">Niche overlap among anglers, fishers and cormorants and their removals of fish biomass: A case from brackish lagoon ecosystems in the southern Baltic Sea</div>
+          <div class="pub-authors">Arlinghaus, R., Lucas, J., Weltersbach, M.S., Kömle, D., Winkler, H.M., Riepe, C., Kühn, C. & Strehlow, H.V.</div>
+          <div class="pub-venue">Fisheries Research · 238, 105894</div>
+        </div>
+        <div class="pub-badge">2021</div>
+      </div>
+
+      <!-- 2020 -->
+      <div class="pub-item visible" data-cat="behavior">
+        <div class="pub-year">2020</div>
+        <div class="pub-content">
+          <div class="pub-title">Choice experiments in non-market value analysis: Some methodological issues</div>
+          <div class="pub-authors">Koemle, D. & Yu, X.</div>
+          <div class="pub-venue">Forestry Economics Review · 2(1), 3–31</div>
+        </div>
+        <div class="pub-badge">Open Access</div>
+      </div>
+
+      <div class="pub-item visible" data-cat="environment">
+        <div class="pub-year">2020</div>
+        <div class="pub-content">
+          <div class="pub-title">Combining management plans and payment schemes for targeted grassland conservation within the Habitats Directive in Saxony, Eastern Germany</div>
+          <div class="pub-authors">Lakner, S., Zinngrebe, Y. & Koemle, D.</div>
+          <div class="pub-venue">Land Use Policy · 97, 104642</div>
+        </div>
+        <div class="pub-badge">2020</div>
+      </div>
+
+      <!-- 2019 -->
+      <div class="pub-item visible" data-cat="environment">
+        <div class="pub-year">2019</div>
+        <div class="pub-content">
+          <div class="pub-title">The impact of Natura 2000 designation on agricultural land rents in Germany</div>
+          <div class="pub-authors">Koemle, D., Lakner, S. & Yu, X.</div>
+          <div class="pub-venue">Land Use Policy · 87, 104013</div>
+        </div>
+        <div class="pub-badge">2019</div>
+      </div>
+
+      <!-- 2018 -->
+      <div class="pub-item visible" data-cat="environment">
+        <div class="pub-year">2018</div>
+        <div class="pub-content">
+          <div class="pub-title">Highway construction and wildlife populations: Evidence from Austria</div>
+          <div class="pub-authors">Koemle, D., Zinngrebe, Y. & Yu, X.</div>
+          <div class="pub-venue">Land Use Policy · 73, 447–457</div>
+        </div>
+        <div class="pub-badge">2018</div>
+      </div>
+
+      <!-- 2017 -->
+      <div class="pub-item visible" data-cat="other">
+        <div class="pub-year">2017</div>
+        <div class="pub-content">
+          <div class="pub-title">Air pollution and food prices: Evidence from China</div>
+          <div class="pub-authors">Sun, F., Koemle, D.B.A. & Yu, X.</div>
+          <div class="pub-venue">Australian Journal of Agricultural and Resource Economics · 61(2), 195–210</div>
+        </div>
+        <div class="pub-badge">2017</div>
+      </div>
+
+      <div class="pub-item visible" data-cat="other">
+        <div class="pub-year">2017</div>
+        <div class="pub-content">
+          <div class="pub-title">Policy choices for air pollution abatement in Beijing: Status quo or change</div>
+          <div class="pub-authors">Zhou, S., Yu, X. & Koemle, D.</div>
+          <div class="pub-venue">The Singapore Economic Review · DOI: 10.1142/S0217590817410028</div>
+        </div>
+        <div class="pub-badge">2017</div>
+      </div>
+
+      <div class="pub-item visible" data-cat="other">
+        <div class="pub-year">2017</div>
+        <div class="pub-content">
+          <div class="pub-title">Contingent valuation of measures against urban heat: Limitations of a frequently used method</div>
+          <div class="pub-authors">Morawetz, U.B. & Koemle, D.B.A.</div>
+          <div class="pub-venue">Journal of Urban Planning and Development · 143(3)</div>
+        </div>
+        <div class="pub-badge">2017</div>
+      </div>
+
+      <!-- 2016 -->
+      <div class="pub-item visible" data-cat="behavior">
+        <div class="pub-year">2016</div>
+        <div class="pub-content">
+          <div class="pub-title">Improving mountain bike trails in Austria: An assessment of trail preferences and benefits from trail features using choice experiments</div>
+          <div class="pub-authors">Koemle, D.B.A. & Morawetz, U.B.</div>
+          <div class="pub-venue">Journal of Outdoor Recreation and Tourism · 15, 55–65</div>
+        </div>
+        <div class="pub-badge">2016</div>
+      </div>
+
+      <div class="pub-item visible" data-cat="behavior">
+        <div class="pub-year">2016</div>
+        <div class="pub-content">
+          <div class="pub-title">Consumers' sense of farmers' markets: Tasting sustainability or just purchasing food?</div>
+          <div class="pub-authors">Giampietri, E., Koemle, D.B.A., Yu, X. & Finco, A.</div>
+          <div class="pub-venue">Sustainability · 8(11), 1157</div>
+        </div>
+        <div class="pub-badge">Open Access</div>
+      </div>
+
+      <!-- 2015 -->
+      <div class="pub-item visible" data-cat="other">
+        <div class="pub-year">2015</div>
+        <div class="pub-content">
+          <div class="pub-title">Price transmission in hog and feed markets of China</div>
+          <div class="pub-authors">Zhou, D. & Koemle, D.</div>
+          <div class="pub-venue">Journal of Integrative Agriculture · 14(6), 1122–1129</div>
+        </div>
+        <div class="pub-badge">2015</div>
+      </div>
+
+    </div><!-- end pub-grid -->
+  </div>
+</section>
+
+<script>
+  // Filter logic
+  const btns = document.querySelectorAll('.filter-btn');
+  const items = document.querySelectorAll('.pub-item');
+
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      btns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      items.forEach(item => {
+        if (f === 'all' || item.dataset.cat === f) {
+          item.classList.add('visible');
+        } else {
+          item.classList.remove('visible');
+        }
+      });
+    });
+  });
+</script>
+
+<!-- AFFILIATIONS -->
+<section id="affiliations">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-num">§ 03</span>
+      <h2>Affiliations</h2>
+    </div>
+    <div class="affil-list">
+
+      <div class="affil-item">
+        <div class="affil-year">Current</div>
+        <div>
+          <div class="affil-name">Federal Institute of Agricultural Economics, Rural and Mountain Research (BAB)</div>
+          <div class="affil-role">Researcher · Vienna, Austria</div>
+        </div>
+      </div>
+
+      <div class="affil-item">
+        <div class="affil-year">Former</div>
+        <div>
+          <div class="affil-name">Leibniz Institute of Freshwater Ecology and Inland Fisheries (IGB)</div>
+          <div class="affil-role">Research Scientist · Department of Biology and Ecology of Fishes · Berlin, Germany</div>
+        </div>
+      </div>
+
+      <div class="affil-item">
+        <div class="affil-year">Former</div>
+        <div>
+          <div class="affil-name">University of Göttingen</div>
+          <div class="affil-role">Researcher · Department of Agricultural Economics and Rural Development · Göttingen, Germany</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-note">Dieter Koemle · Research Profile · Vienna, Austria</span>
+  <a href="https://scholar.google.com/citations?user=Vydp9uUAAAAJ&hl=en" class="footer-gs" target="_blank">Google Scholar Profile ↗</a>
+</footer>
+
+</body>
+</html>
